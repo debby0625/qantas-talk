@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>即時投票｜Qantas 資安事件</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #FAF6EE;
+      --ink: #2A2522;
+      --red: #B03A2E;
+      --yellow: #F7E9A6;
+      --green: #3F6B5E;
+      --line: #BEB2A2;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 "Noto Sans TC", sans-serif;
+    }
+    header, main { width: min(100% - 2rem, 36rem); margin-inline: auto; }
+    header {
+      display: flex;
+      gap: .5rem;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--line);
+      font-size: .875rem;
+      font-weight: 700;
+    }
+    #status {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      white-space: nowrap;
+      color: var(--red);
+      font-size: .75rem;
+    }
+    #status::before {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    #status[data-online="true"] { color: var(--green); }
+    main { padding: 1.4rem 0 3rem; }
+    h1 { font-size: clamp(1.45rem, 6vw, 2.2rem); line-height: 1.35; margin: 0 0 1rem; }
+    p { margin: 0; }
+    form, #waiting {
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: #FFFDF7;
+      padding: 1.2rem;
+    }
+    label { display: block; font-weight: 700; margin-bottom: .45rem; }
+    input, button { color: inherit; font: inherit; }
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: .6rem .75rem;
+      border-radius: .4rem;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    button { min-height: 44px; border-radius: .45rem; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .72; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    .actions button { padding-inline: 1rem; border: 1px solid var(--line); background: var(--paper); }
+    .actions button[type="submit"] { background: var(--red); color: white; border-color: var(--red); }
+    #edit-name {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      padding: .35rem .65rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--line);
+      background: var(--yellow);
+      font-size: .875rem;
+    }
+    #waiting-dot {
+      display: inline-block;
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: .5rem;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { opacity: .35; transform: scale(.8); } }
+    @media (prefers-reduced-motion: reduce) { #waiting-dot { animation: none; } }
+    #options { display: grid; gap: .65rem; }
+    .choice {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .8rem;
+      width: 100%;
+      text-align: left;
+      min-height: 56px;
+      padding: .8rem .95rem;
+      border: 2px solid var(--line);
+      background: #FFFDF7;
+      font-weight: 700;
+    }
+    .choice[aria-pressed="true"] { border-color: var(--red); background: var(--yellow); }
+    .check { visibility: hidden; color: var(--red); font-weight: 900; }
+    .choice[aria-pressed="true"] .check { visibility: visible; }
+    #feedback { min-height: 1.55em; margin-top: .7rem; font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <span>Qantas 資安事件 · 第一組</span>
+    <span id="status" role="status">連線中</span>
+  </header>
+  <main>
+    <p id="notice" role="status">正在連接投票系統…</p>
+    <form id="name-form" hidden>
+      <h1>設定暱稱</h1>
+      <label for="nickname">暱稱（最多 10 字）</label>
+      <input id="nickname" name="nickname" maxlength="10" autocomplete="nickname" required>
+      <div class="actions">
+        <button type="submit">儲存暱稱</button>
+        <button type="button" id="cancel-name" hidden>取消</button>
+      </div>
+    </form>
+    <section id="ballot" hidden>
+      <button type="button" id="edit-name"></button>
+      <div id="waiting" role="status" hidden><span id="waiting-dot" aria-hidden="true"></span>等待講者開啟下一題…</div>
+      <section id="question" aria-labelledby="question-title" hidden>
+        <h1 id="question-title"></h1>
+        <div id="options" role="group" aria-labelledby="question-title"></div>
+        <p id="feedback" role="status"></p>
+      </section>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const element = id => document.getElementById(id);
+      const notice = element('notice');
+      const status = element('status');
+      const form = element('name-form');
+      const input = element('nickname');
+      const cancel = element('cancel-name');
+      const ballot = element('ballot');
+      const edit = element('edit-name');
+      const waiting = element('waiting');
+      const question = element('question');
+      const title = element('question-title');
+      const options = element('options');
+      const feedback = element('feedback');
+      const config = window.FIREBASE_CONFIG;
+      const idKey = 'qantas-talk.voterId';
+      const nameKey = 'qantas-talk.nickname';
+      const sdk = 'https://www.gstatic.com/firebasejs/10.12.2/';
+
+      function connectionLabel(text, online = false) {
+        status.textContent = text;
+        status.dataset.online = String(online);
+      }
+
+      if (!config?.databaseURL?.trim() || location.protocol === 'file:') {
+        connectionLabel('未開放');
+        notice.textContent = '投票尚未開放';
+        return;
+      }
+
+      function storage(key, value) {
+        try {
+          if (value === undefined) return localStorage.getItem(key);
+          localStorage.setItem(key, value);
+        } catch {
+          return null;
+        }
+      }
+
+      function cleanName(value) {
+        return (value || '').replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim().slice(0, 10)
+          .replace(/[\uD800-\uDBFF]$/, '').trim();
+      }
+
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          const timeout = setTimeout(() => {
+            script.remove();
+            reject(new Error('Script load timed out'));
+          }, 8000);
+          script.src = src;
+          script.onload = () => {
+            clearTimeout(timeout);
+            resolve();
+          };
+          script.onerror = () => {
+            clearTimeout(timeout);
+            reject(new Error('Script failed to load'));
+          };
+          document.head.append(script);
+        });
+      }
+
+      function voterId() {
+        const saved = storage(idKey);
+        if (/^[a-f0-9]{32}$/.test(saved || '')) return saved;
+        const id = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+          byte => byte.toString(16).padStart(2, '0')).join('');
+        storage(idKey, id);
+        return id;
+      }
+
+      async function start() {
+        await loadScript(sdk + 'firebase-app-compat.js');
+        await loadScript(sdk + 'firebase-database-compat.js');
+        const firebase = window.firebase;
+        const db = firebase.initializeApp(config).database();
+        const timestamp = firebase.database.ServerValue.TIMESTAMP;
+        const id = voterId();
+        const presence = db.ref('presence/' + id);
+
+        let name = cleanName(storage(nameKey));
+        let connected = false;
+        let hasConnected = false;
+        let connection = 0;
+        let presenceReady = false;
+        let editing = !name;
+        let active = null;
+
+        function displayName() {
+          form.hidden = !editing;
+          ballot.hidden = editing;
+          edit.textContent = '暱稱 ' + name + ' · 修改';
+        }
+
+        async function publishPresence() {
+          if (!connected || !name || !presenceReady) return;
+          const attempt = connection;
+          try {
+            await presence.set({ name, t: timestamp });
+          } catch {
+            if (attempt === connection) connectionLabel('加入失敗');
+          }
+        }
+
+        function drawSelection() {
+          if (!active) return;
+          const { buttons, selected, loaded, pending, error } = active;
+          buttons.forEach((button, index) => {
+            button.disabled = !connected || !loaded || pending;
+            button.setAttribute('aria-pressed', String(selected === index));
+          });
+          if (!connected) feedback.textContent = '等待連線，連線後即可投票。';
+          else if (error) feedback.textContent = error;
+          else if (pending) feedback.textContent = '正在送出選擇…';
+          else if (!loaded) feedback.textContent = '正在讀取你的投票…';
+          else feedback.textContent = selected === null ? '點選一個選項即可投票。' : '已投票，點選其他選項可改選。';
+        }
+
+        async function cast(poll, index) {
+          if (poll !== active || !connected || !poll.loaded || poll.pending || poll.selected === index) return;
+          poll.pending = true;
+          poll.error = '';
+          drawSelection();
+          try {
+            await poll.ref.set({ opt: index, name, t: timestamp });
+          } catch {
+            poll.error = '投票未送出，請再試一次。';
+          } finally {
+            poll.pending = false;
+            if (active === poll) drawSelection();
+          }
+        }
+
+        function showState(snapshot) {
+          const state = snapshot.val();
+          const valid = state && typeof state.poll === 'string' && /^p[123]$/.test(state.poll) && typeof state.q === 'string'
+            && Array.isArray(state.opts) && state.opts.length >= 2 && state.opts.length <= 6
+            && Array.from(state.opts).every(label => typeof label === 'string');
+          if (valid && active?.id === state.poll && active.text === state.q
+              && JSON.stringify(active.labels) === JSON.stringify(state.opts)) return;
+
+          if (active) active.ref.off('value', active.listener);
+          active = null;
+          waiting.hidden = !!valid;
+          question.hidden = !valid;
+          if (!valid) return;
+
+          const poll = {
+            id: state.poll, text: state.q, labels: state.opts,
+            selected: null, loaded: false, pending: false, error: '',
+            ref: db.ref('votes/' + state.poll + '/' + id)
+          };
+          active = poll;
+          title.textContent = state.q;
+          poll.buttons = state.opts.map((label, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'choice';
+            const text = document.createElement('span');
+            text.textContent = label;
+            const check = document.createElement('span');
+            check.className = 'check';
+            check.setAttribute('aria-hidden', 'true');
+            check.textContent = '✓';
+            button.append(text, check);
+            button.addEventListener('click', () => cast(poll, index));
+            return button;
+          });
+          options.replaceChildren(...poll.buttons);
+          drawSelection();
+          poll.listener = vote => {
+            if (active !== poll) return;
+            const index = vote.val()?.opt;
+            poll.selected = Number.isInteger(index) && index >= 0 && index < poll.buttons.length ? index : null;
+            poll.loaded = true;
+            drawSelection();
+          };
+          poll.ref.on('value', poll.listener, () => {
+            if (active !== poll) return;
+            poll.error = '目前無法讀取投票，請重新整理。';
+            drawSelection();
+          });
+        }
+
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          const entered = cleanName(input.value);
+          if (!entered) {
+            input.setCustomValidity('請輸入暱稱。');
+            input.reportValidity();
+            return;
+          }
+          name = entered;
+          storage(nameKey, name);
+          editing = false;
+          displayName();
+          edit.focus();
+          publishPresence();
+        });
+        input.addEventListener('input', () => input.setCustomValidity(''));
+        edit.addEventListener('click', () => {
+          editing = true;
+          input.value = name;
+          input.setCustomValidity('');
+          cancel.hidden = false;
+          displayName();
+          input.focus();
+        });
+        cancel.addEventListener('click', () => {
+          editing = false;
+          displayName();
+          edit.focus();
+        });
+
+        waiting.hidden = false;
+        notice.hidden = true;
+        displayName();
+
+        db.ref('state').on('value', showState, () => {
+          notice.hidden = false;
+          notice.textContent = '目前無法讀取題目，請重新整理。';
+        });
+        db.ref('.info/connected').on('value', async snapshot => {
+          connected = snapshot.val() === true;
+          const attempt = ++connection;
+          presenceReady = false;
+          if (connected) hasConnected = true;
+          connectionLabel(connected ? '已連線' : hasConnected ? '重新連線中' : '連線中', connected);
+          drawSelection();
+          if (!connected) return;
+          try {
+            await presence.onDisconnect().remove();
+            if (attempt !== connection) return;
+            presenceReady = true;
+            await publishPresence();
+          } catch {
+            if (attempt === connection) connectionLabel('加入失敗');
+          }
+        });
+
+      }
+
+      start().catch(() => {
+        connectionLabel('連線失敗');
+        notice.hidden = false;
+        notice.textContent = '無法連接投票系統，請重新整理或請講者確認設定。';
+      });
+    })();
+  </script>
+</body>
+</html>

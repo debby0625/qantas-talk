@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qantas 資安事件簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a carefully printed proposal deck that turns into a game when the phone rings
+   IDEA   an airline incident briefing printed on warm paper: line drawings, red ink for what went wrong
+   PICTURE the ringing phone on a butter-yellow disc; the five-station route reused through the talk
+   COLOUR paper #FAF6EE on #ECE5D8, ink #2A2522, red #B03A2E, butter #F7E9A6, deep green #3F6B5E for defence
+   TYPE   Noto Sans TC 900 for titles, 400/500 body with open tracking
+   LAYOUT fixed 1280x720 slide scaled to the window; title top-left, picture or working part right */
+:root{--page:#ECE5D8;--paper:#FAF6EE;--ink:#2A2522;--mute:#7A6F66;--line:#DDD3C3;--red:#B03A2E;--butter:#F7E9A6;--green:#3F6B5E;--card:#F3EDE2;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--ink);font:18px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.04em;overflow:hidden}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#stage{position:absolute;inset:0 0 52px 0;display:grid;place-items:center}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center}
+.s{position:absolute;inset:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -24px rgba(60,40,20,.35);padding:52px 64px 64px;display:none;flex-direction:column;gap:22px;overflow:hidden}
+.s.on{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.s::before{content:"";position:absolute;left:18px;top:18px;bottom:18px;width:4px;border-radius:2px;background:var(--line)}
+.ptag{position:absolute;right:40px;top:26px;font-size:14px;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:0 8px;letter-spacing:.06em}
+.foot{position:absolute;left:64px;right:40px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+h1,h2{margin:0;font-weight:900;line-height:1.22;letter-spacing:.06em}
+h1{font-size:62px}
+h2{font-size:42px}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+.sub{font-size:20px;color:var(--mute);margin:0}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;flex:1;align-items:start}
+.row.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stack{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border-radius:10px;padding:14px 18px}
+.card h3{margin:0 0 4px;font-size:19px;font-weight:900}
+.card p{margin:0;color:#4b433d;font-size:16px;line-height:1.65}
+.card.red{background:#F6E1DC}.card.green{background:#E2EBE4}.card.butter{background:var(--butter)}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;max-height:400px}
+.grid4 .card,.grid3 .card{padding:20px 22px}
+.grid4 .card p,.grid3 .card p{font-size:17.5px;line-height:1.75}
+.grid4 .card h3,.grid3 .card h3{font-size:21px;margin-bottom:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-height:400px}
+.lab{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:3px;background:var(--red);color:#fff;margin-right:6px;letter-spacing:.04em}
+.lab.g{background:var(--green)}.lab.m{background:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:0}
+.btn{border:1.5px solid var(--ink);background:var(--paper);border-radius:6px;min-height:44px;padding:6px 18px;font-weight:700}
+.btn:hover{background:var(--butter)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.ill{display:grid;place-items:center}
+.ill svg{width:100%;height:auto}
+/* cover */
+.members{display:grid;grid-template-columns:repeat(2,max-content);gap:2px 36px;font-size:18px}
+.members b{font-weight:500;margin-left:10px;color:var(--mute);font-variant-numeric:tabular-nums}
+.join{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:10px;padding:12px 16px}
+.qr{width:96px;height:96px;flex:none;background:#fff;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:12px;color:var(--mute);text-align:center;line-height:1.3;overflow:hidden}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+/* polls */
+.poll{display:grid;gap:12px}
+.pq{font-weight:900;font-size:22px}
+.pmeta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}
+.split i{display:block;height:100%;transition:width .5s}
+.split i:first-child{background:var(--red)}.split i:last-child{background:var(--green)}
+.splitlab{display:flex;justify-content:space-between;font-weight:900;font-size:17px}
+.teams{display:grid;gap:12px}
+.team{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.team.win{border-color:var(--green);border-style:solid;background:#EEF3EE}
+.thead{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.thead .t{font-weight:700;font-size:17px;line-height:1.4}
+.thead .n{font-weight:900;font-size:24px;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.ctl{display:flex;gap:4px}
+.ctl button{width:36px;height:36px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);font-weight:700}
+.live .ctl{display:none}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .5s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.chip{font-size:14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:0 10px;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+/* phone + chat */
+.ring .wave{animation:wave 1.6s infinite;transform-origin:center;transform-box:fill-box}
+.ring .wave.b{animation-delay:.5s}
+@keyframes wave{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.chat{display:flex;flex-direction:column;gap:6px}
+.msg{max-width:88%;padding:5px 12px;border-radius:12px;background:var(--card);font-size:15px;line-height:1.5;letter-spacing:.02em;transition:.3s}
+.msg small{display:block;font-size:11px;color:var(--mute);line-height:1.3}
+.msg.me{align-self:flex-end;background:#E2EBE4}
+.msg.sys{align-self:stretch;max-width:none;background:none;border:2px dashed var(--red);color:var(--red);font-weight:900;text-align:center}
+.steps .msg{opacity:0;transform:translateY(6px)}
+.steps .msg.show{opacity:1;transform:none}
+.msg.flag{background:var(--butter);box-shadow:inset 0 0 0 2px #C9A227}
+.msg .why{display:none;font-size:13px;color:#7A5A00;font-weight:700;margin-top:2px}
+.msg.flag .why{display:block}
+.msg.dim{opacity:.4}
+.pick .msg{cursor:pointer}
+.big{font-weight:900;font-size:150px;line-height:1;color:var(--red);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+/* route */
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-top:6px}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:34px;border-top:2.5px dashed var(--ink)}
+.stn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;text-align:center}
+.stn i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:26px;background:var(--paper);border:2.5px solid var(--ink);transition:.25s}
+.stn.k i{border-color:var(--red);color:var(--red)}
+.stn.ghost i{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.stn.on i{background:var(--butter);transform:scale(1.1)}
+.stn.k.on i{background:var(--red);color:#fff}
+.stn b{font-size:16px;line-height:1.35}
+.stn span{font-size:12px;color:var(--mute);line-height:1.3;letter-spacing:0}
+.detail{min-height:120px}
+/* timeline, bars */
+.tl{display:grid}
+.ev{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+.ev b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev.k b{color:var(--red)}
+.hb{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.hb .b{height:18px;background:var(--red);border-radius:0 3px 3px 0}
+.hb .b.l{background:#D9A79F}
+.hb .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:16px}
+.node{border:2px solid var(--ink);border-radius:8px;padding:6px 12px;background:var(--paper)}
+.node.k{border-color:var(--red);color:var(--red)}
+.arr{color:var(--mute)}
+.arr.x{color:var(--red);font-weight:900}
+/* switches */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border-radius:10px;padding:10px 14px}
+.sw span{font-size:16px;line-height:1.5}
+.sw small{display:block;color:var(--mute);font-size:13px}
+.sw button{flex:none;width:64px;height:34px;border-radius:17px;border:0;background:#C9BFB2;position:relative}
+.sw button::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.sw button[aria-pressed=true]{background:var(--ink)}
+.sw button[aria-pressed=true]::after{left:34px}
+.verdict{font-weight:900;font-size:34px}
+.sev{display:inline-block;font-weight:900;padding:2px 14px;border-radius:4px;color:#fff;font-size:20px}
+table.t{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+table.t th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px;font-size:15px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+ol.refs{margin:0;padding-left:1.4em;font-size:15px;line-height:1.6;letter-spacing:.01em}
+ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhere}
+/* control bar */
+#bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14px;color:var(--mute)}
+#bar .btn{min-height:34px;padding:2px 12px;font-size:14px;border-color:var(--line)}
+#bar .sp{flex:1}
+#mode{font-weight:700}
+#mode.live{color:var(--green)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* print mode: ?print */
+.print body{overflow:visible;height:auto}
+.print #stage{position:static;display:block}
+.print #deck{transform:none!important;height:auto;width:1280px}
+.print .s{position:relative;display:flex;height:720px;margin:0 0 20px;break-after:page;animation:none}
+.print #bar{display:none}
+@page{size:1280px 720px;margin:0}
+@media print{html.print .s{margin:0;box-shadow:none;border:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 1 -->
+<section class="s" data-p="P.01" data-t="封面">
+  <div class="row" style="align-items:center">
+    <div class="stack" style="gap:20px">
+      <p class="sub">資訊安全期末報告　第一組</p>
+      <h1>一通電話，<br><em>五百萬筆個資。</em></h1>
+      <p class="sub" style="color:var(--ink)">Qantas（澳洲航空）2025 年<br>第三方客服平台 Vishing 資料外洩事件</p>
+      <div class="members"><span>蔡岦翔<b>B11209048</b></span><span>蔡逸盈<b>B11309027</b></span><span>范閎凱<b>B11309040</b></span></div>
+    </div>
+    <div class="stack" style="gap:16px">
+      <div class="ill" data-ill="phone" style="max-width:340px;margin:0 auto"></div>
+      <div class="join"><div class="qr" data-qr>QR 將由<br>投票系統<br>產生</div><div><b>掃碼加入，等一下要投票</b><br><span class="note">已加入 <b data-joined>0</b> 人</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="s" data-p="開場" data-t="電話響了">
+  <div class="row" style="align-items:center">
+    <div class="stack" style="gap:18px">
+      <h2>你是航空公司的客服。<br><em>電話響了。</em></h2>
+      <p class="sub">來電顯示是公司 IT 部門，你正忙著處理旅客的行李問題。</p>
+      <div class="poll" data-poll="p1" data-q="你會接這通電話嗎？" data-opts='["接，IT 打來應該是正事","不接，等等再說"]'></div>
+    </div>
+    <div class="ill ring" data-ill="phone" style="max-width:400px;margin:0 auto"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="s" data-p="開場" data-t="通話情境重現" data-step="chat">
+  <h2>接起來之後……</h2>
+  <div class="row">
+    <div class="chat steps" id="chat1"></div>
+    <div class="stack">
+      <button class="btn r" id="chatBtn" style="justify-self:start">下一句 ↓</button>
+      <p class="note">本段依 OAIC 報告描述改寫，為示意對話，並非真實通話內容。公開資料未揭露每一個點擊細節。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="s" data-p="開場" data-t="你會照做嗎">
+  <h2>換作是你，<em>會照著做嗎？</em></h2>
+  <div class="row">
+    <div class="poll" data-poll="p2" data-q="換作是你，會照著他的指示做嗎？" data-opts='["A 會，IT 說要關工單","B 不會，直接掛掉","C 先掛掉，自己回撥 IT 服務台確認"]'></div>
+    <div class="card butter"><h3>想一想</h3><p>他沒有要你的密碼，也沒有要你下載可疑檔案。他只要你在每天都在用的系統上「按幾個步驟」。這跟資安課常講的「不要給密碼」有什麼不同？</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="s" data-p="開場" data-t="揭曉" data-step="reveal">
+  <h2>這不是假設題。<br><em>2025 年 6 月 28 日，這通電話真的打了。</em></h2>
+  <div class="big" id="bigNum">0</div>
+  <p class="sub" style="color:var(--ink)">筆客戶紀錄外洩，其中約 512 萬名是澳洲人。<b>攻擊者沒有破解任何一組密碼。</b></p>
+  <button class="btn r" id="revealBtn" style="align-self:flex-start">揭曉數字 ↓</button>
+</section>
+
+<!-- 6 -->
+<section class="s" data-p="P.02" data-t="事件背景">
+  <h2>出事的不是飛機，<br><em>是客服的 CRM。</em></h2>
+  <div class="row">
+    <div class="stack">
+      <div class="card"><h3>事件簡介</h3><p>攻擊者打電話假冒公司 IT，誘導海外第三方客服人員在 CRM 上操作，把客戶資料連接到攻擊者的擷取工具，約 567 萬筆紀錄外洩。</p></div>
+      <div class="card"><h3>公司簡介</h3><p>Qantas Airways，澳洲最大的航空公司，經營 Qantas Frequent Flyer 常客計畫；部分海外客服中心由第三方供應商營運。</p></div>
+      <div class="card"><h3>未受影響</h3><p>航班營運與飛航安全；Qantas 表示其他系統仍然安全。</p></div>
+    </div>
+    <div class="stack">
+      <table class="t">
+        <tr><th style="width:7em">發生日期</th><th>2025 年 6 月 28 日</th></tr>
+        <tr><td>發現／公告</td><td>6 月 30 日發現、7 月 2 日對外公告</td></tr>
+        <tr><td>攻擊類型</td><td><b>Phishing（Vishing 語音釣魚）</b>、社交工程<br>SaaS 應用程式授權濫用<br>第三方供應鏈風險</td></tr>
+        <tr><td>受影響系統</td><td>第三方客服使用的 CRM 平台</td></tr>
+        <tr><td>規模</td><td>約 567 萬筆客戶紀錄</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="s" data-p="P.03" data-t="攻擊路徑圖" data-step="route">
+  <h2>攻擊路徑圖：<em>沒有破解，只有授權。</em></h2>
+  <div class="route" id="route"></div>
+  <div class="card detail" id="routeDetail"></div>
+  <p class="note">依 OAIC 報告與 Qantas 官方公告重建。虛線為官方未揭露的階段，不代表已發生。後續：2025/10/12 犯罪者公開遭竊資料。點站點或按 ↓ 前進。</p>
+</section>
+
+<!-- 8 -->
+<section class="s" data-p="P.04" data-t="駭客如何進來">
+  <h2>Entry Point：<em>你找得到幾面紅旗？</em></h2>
+  <div class="row">
+    <div class="chat pick" id="chat2"></div>
+    <div class="stack">
+      <p class="sub">請台下喊出可疑的句子，講者點選揭曉。</p>
+      <div class="card butter"><h3>已找到 <span id="flagN">0</span> / 4 面紅旗</h3><p>真正的 IT 會有工單編號，而且你可以透過官方管道回撥確認。</p></div>
+      <div class="card"><h3>手法：假冒權威（Pretexting）</h3><p>以內部 IT 身分接近、以「關工單」包裝要求。員工沒有交出密碼，而是被說服執行看似合法的操作。</p></div>
+      <button class="btn" id="flagAll" style="justify-self:start">全部揭曉</button>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="s" data-p="P.05" data-t="權限延伸與資料外洩">
+  <h2>拿到權限的方式，<em>是讓客服按下「允許」。</em></h2>
+  <div class="row">
+    <div class="stack">
+      <div class="flow"><span class="node">客服帳號</span><span class="arr">→</span><span class="node k">CRM 授權第三方應用程式</span><span class="arr">→</span><span class="node k">攻擊者擷取工具</span><span class="arr">→</span><span class="node">客戶資料流出</span></div>
+      <div class="card red"><h3>Privilege Escalation → 權限延伸</h3><p>CRM 當時預設允許一般使用者授權第三方應用程式。攻擊者沒有升級成管理員，而是讓外部工具繼承客服原本可讀的資料範圍。供應商事後已對所有客戶修改此預設。</p></div>
+      <div class="card"><h3>Lateral Movement</h3><p>官方未揭露橫向移動；攻擊者直接沿用客服既有的 CRM 讀取範圍。</p></div>
+      <div class="card"><h3>Data Exfiltration</h3><p>姓名、Email、常客會員資訊，部分含地址、生日、電話，約 567 萬筆。</p></div>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="s" data-p="P.06" data-t="事件影響">
+  <h2>沒有信用卡外洩，<br><em>不代表沒有風險。</em></h2>
+  <div class="row">
+    <div class="stack" style="gap:8px">
+      <p class="note">外洩欄位筆數（萬，約）。欄位會重疊，不可相加。依 Qantas 2025/7/9 公告</p>
+      <div id="fields" class="stack" style="gap:7px"></div>
+      <p class="note" style="margin-top:6px">600 萬（7/2 初估）→ 570 萬（7/9 去重）→ 567 萬（OAIC）是同一事件不同時間的統計。</p>
+    </div>
+    <table class="t">
+      <tr><th style="width:6.5em">面向</th><th>影響</th></tr>
+      <tr><td>外洩資料量</td><td>約 567 萬筆紀錄；信用卡、財務、護照、密碼、PIN 未外洩</td></tr>
+      <tr><td>停機時間</td><td>無，未影響航班營運與飛航安全</td></tr>
+      <tr><td>金錢損失</td><td>未公開；可見成本有 24 小時支援專線、身分保護服務、法院禁制令</td></tr>
+      <tr><td>法規合規</td><td>適用澳洲隱私法：OAIC 依 APP 1、8、11 初步查詢後結案，未啟動正式調查，但不代表全面背書</td></tr>
+      <tr><td>品牌服務</td><td>10/12 資料遭公開，冒名詐騙風險上升；執行長公開致歉</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="s" data-p="P.07" data-t="根因：權限實驗">
+  <h2>能讀資料，<br><em>不等於能把資料交出去。</em></h2>
+  <div class="row">
+    <div class="stack" style="gap:10px">
+      <div class="sw"><span><b>RBAC 角色權限</b><small>客服只能看職務所需資料</small></span><button id="swR" aria-pressed="true" aria-label="RBAC"></button></div>
+      <div class="sw"><span><b>一般使用者可授權第三方應用程式</b><small>CRM 當時的預設設定</small></span><button id="swA" aria-pressed="true" aria-label="第三方授權"></button></div>
+      <div class="sw"><span><b>IT 來電須回撥驗證</b><small>服務台身分確認流程</small></span><button id="swC" aria-pressed="false" aria-label="回撥驗證"></button></div>
+      <p class="note">OAIC 指出：RBAC 無法阻止此次攻擊；即使有標準訓練，攻擊仍可能得逞。</p>
+    </div>
+    <div class="card" style="display:grid;gap:14px;padding:20px">
+      <div class="flow" id="path"></div>
+      <div class="verdict" id="verdict"></div>
+      <p id="why" style="margin:0"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="s" data-p="P.08" data-t="根本原因">
+  <h2>不是什麼都沒做，<br><em>而是控制沒蓋到縫隙。</em></h2>
+  <div class="grid4">
+    <div class="card red"><h3><span class="lab">可避免</span>權限控管不當</h3><p>CRM 預設允許一般使用者授權第三方應用程式，這是 OAIC 指出的技術成因。改成管理員核准，攻擊就會在第 ③ 站失敗。</p></div>
+    <div class="card red"><h3><span class="lab">可避免</span>社交工程防禦不足</h3><p>IT 來電沒有強制驗證流程，口頭宣稱就取得配合；訓練沒有涵蓋「被要求授權應用程式」的情境。</p></div>
+    <div class="card"><h3><span class="lab m">落差</span>RBAC ≠ 應用程式授權控管</h3><p>RBAC 管「看什麼」，不管「交給誰」，不能因為有 RBAC 就以為外流途徑都受控。</p></div>
+    <div class="card"><h3><span class="lab m">落差</span>第三方供應鏈管理</h3><p>停在契約與年度稽核，沒有日常檢查外部人員在 SaaS 上實際能做什麼；警示也約兩天後才升級。</p></div>
+  </div>
+  <p class="note">事前已有：供應商稽核、定期資安訓練、RBAC、ISO 27001 契約要求、事件應變機制（OAIC）。</p>
+</section>
+
+<!-- 13 -->
+<section class="s" data-p="P.09" data-t="課程連結：身分">
+  <h2>課程連結①：<em>身分這一關怎麼守？</em></h2>
+  <p class="note" style="margin-top:-10px">假設性防禦設計，Qantas 實際技術架構未公開。</p>
+  <div class="grid3">
+    <div class="card green"><h3>Microsoft Entra ID</h3><p><b>使用者同意設定</b>：停用一般使用者自行同意應用程式，改走「管理員同意工作流程」，由使用者申請、管理員審核 → 擋下第 ③ 站。若 CRM 用自己的連接機制，要在 CRM 上做同等設定。</p></div>
+    <div class="card"><h3>Conditional Access</h3><p>只允許受管理、合規的裝置存取客服系統；高風險登入（Entra Identity Protection 判定）要求額外驗證或封鎖；對高敏感應用程式設更嚴格條件。</p></div>
+    <div class="card"><h3>MFA 的極限</h3><p>MFA 驗證「誰在登入」，管不到登入後被誘導的操作。所以授權應用程式、匯出資料這類高風險動作，要再要求一次驗證。</p></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="s" data-p="P.10" data-t="課程連結：偵測與架構">
+  <h2>課程連結②：<em>擋不住，也要抓得到。</em></h2>
+  <div class="row even">
+    <div class="stack">
+      <div class="card"><h3>Microsoft Sentinel（SIEM／SOAR）</h3><p>收集登入、應用程式授權、CRM 存取日誌，關聯「異常登入 → 新授權 → 大量讀取」，用 Playbook 自動撤銷授權，縮小第 ⑤ 站的損害。</p></div>
+      <div class="card"><h3>Defender XDR</h3><p>Defender for Cloud Apps 監看 SaaS 上可疑的 OAuth 授權與大量下載，產生 Incident，自動撤銷應用程式權限，並把帳號標記為已遭入侵。</p></div>
+      <div class="card"><h3>Service Trust Portal</h3><p>選用 SaaS 時查閱稽核報告與合規文件，確認預設安全設定與事件通報責任。</p></div>
+    </div>
+    <div class="stack">
+      <h3 style="margin:0;font-size:20px">Zero Trust 零信任</h3>
+      <table class="t">
+        <tr><th>原則</th><th>本案被忽略</th><th>若落實</th></tr>
+        <tr><td><b>明確驗證</b></td><td>只憑一句「我是 IT」就配合</td><td>擋第 ①② 站</td></tr>
+        <tr><td><b>最小權限</b></td><td>客服能授權第三方應用程式</td><td class="red" style="color:var(--red);font-weight:700">擋第 ③ 站（最關鍵）</td></tr>
+        <tr><td><b>假設入侵</b></td><td>警示沒有即時關聯</td><td>縮小第 ⑤ 站</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="s" data-p="P.11" data-t="改善建議：技術面">
+  <h2>改善建議①：<em>技術面。</em></h2>
+  <div class="grid4">
+    <div class="card green"><h3><span class="lab g">第一優先</span>關閉使用者自行授權</h3><p>管理員核准＋允許清單；定期檢視並撤銷不必要的整合。對應根因：權限控管不當。</p></div>
+    <div class="card"><h3>高風險操作再驗證</h3><p>授權應用程式、匯出資料時重新 MFA 或主管核准；以條件式存取限制只有受管理裝置能登入 CRM。</p></div>
+    <div class="card"><h3>限制資料讀取範圍</h3><p>細分欄位權限、限制單次查詢筆數、導入 DLP，降低一次外洩的上限。</p></div>
+    <div class="card"><h3>Sentinel＋XDR 關聯偵測</h3><p>把登入、授權、讀取三種訊號串起來，並設定自動回應，把兩天的時間差縮到幾分鐘。</p></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="s" data-p="P.12" data-t="改善建議：管理與合規">
+  <h2>改善建議②：<em>管理面與合規面。</em></h2>
+  <div class="grid4">
+    <div class="card"><h3><span class="lab m">管理</span>IT 來電回撥驗證</h3><p>自稱 IT 的要求一律要有工單編號，並經官方管道回撥；員工拒絕配合不會被追究。對應根因：社交工程。</p></div>
+    <div class="card"><h3><span class="lab m">管理</span>實境社交工程演練</h3><p>情境含假冒 IT、要求關工單、授權新應用程式；評估流程能否阻斷，而不是懲罰員工。</p></div>
+    <div class="card"><h3><span class="lab m">管理</span>第三方日常稽核</h3><p>定期檢查外部人員實際權限、SaaS 預設值與整合清單；契約明定事件通報時限。</p></div>
+    <div class="card"><h3><span class="lab m">合規</span>資料最小化與通報演練</h3><p>依 APP 11 定期刪除不需要的資料；預先演練通報監管機關、通知客戶，以及冒名詐騙提醒。</p></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="s" data-p="P.13" data-t="進階任務：Sentinel 規則">
+  <h2>進階任務：<em>Sentinel 警示規則模擬器。</em></h2>
+  <div class="row">
+    <div class="stack" style="gap:10px">
+      <p class="note" style="margin:0">規則：客服帳號可疑授權後大量讀取客戶資料（嚴重性：高）</p>
+      <div class="sw"><span><b>A　異常登入</b><small>非典型時間地點、連續失敗 ≥ 5 次，或中高風險登入</small></span><button class="sig" aria-pressed="true" aria-label="A"></button></div>
+      <div class="sw"><span><b>B　授權未列入允許清單的應用程式</b><small>在 A 前後 2 小時內</small></span><button class="sig" aria-pressed="false" aria-label="B"></button></div>
+      <div class="sw"><span><b>C　30 分鐘讀取量 &gt; 30 日平均 10 倍</b><small>該帳號或新授權的應用程式</small></span><button class="sig" aria-pressed="false" aria-label="C"></button></div>
+    </div>
+    <div class="card" style="display:grid;gap:10px;align-content:start;padding:20px">
+      <div><span class="sev" id="sev"></span></div>
+      <p id="sevTxt" style="margin:0"></p>
+      <ul id="acts" style="margin:0;padding-left:1.2em;font-size:16px"></ul>
+      <p class="note">自然語言規則，非 Qantas 實際部署。前提是 CRM 能輸出授權與存取日誌；閾值需依客服工作量調整以避免誤報。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="s" data-p="P.14" data-t="小組反思">
+  <h2>如果我們是資安主管，<br><em>會優先改善什麼？</em></h2>
+  <div class="row">
+    <div class="poll" data-poll="p3" data-q="預算只夠先做一件事，你選哪個？" data-ours="0" data-opts='["① 關閉一般使用者自行授權第三方應用程式","② 全體客服再上一次資安訓練","③ 全面強制 MFA","④ 導入 SIEM 監控"]'></div>
+    <div class="stack">
+      <button class="btn r" id="oursBtn" style="justify-self:start">揭曉本組答案</button>
+      <div class="card green" id="ours" hidden><h3>我們選 ①，因為：</h3><p>它直接對應 OAIC 指出的成因；不依賴員工在壓力下做對判斷，下一位員工就算被騙，攻擊也會在第 ③ 站失敗；成本低，幾乎不影響客服工作。② 已經做過、③ 管不到登入後的操作、④ 是事後偵測，三者作為第二、三層防線。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="s" data-p="P.15" data-t="結論">
+  <h2>別只問誰能登入，<br><em>要問登入後能把資料交給誰。</em></h2>
+  <div class="row even">
+    <div class="card red" style="padding:22px"><h3>本組認為的最大教訓</h3><p style="font-size:18px">合規不等於安全。Qantas 有合理的措施，OAIC 也未啟動正式調查，資料仍然外洩。一個預設值，就是整條攻擊鏈裡最弱的一環。</p></div>
+    <div class="stack">
+      <div class="card"><h3>技術</h3><p>持續驗證每一個高風險動作，而不只是登入。</p></div>
+      <div class="card"><h3>管理</h3><p>把第三方人員與 SaaS 預設值納入日常治理。</p></div>
+      <div class="card"><h3>使用者</h3><p>讓流程不讓人上當，而不是要求每個人永遠不被騙。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="s" data-p="附錄" data-t="參考資料">
+  <h2>參考資料</h2>
+  <ol class="refs">
+    <li><a href="https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas">OAIC, Report into preliminary inquiries of Qantas (2026)</a></li>
+    <li><a href="https://news.qantas.com/media-releases/2025/qantas-cyber-incident">Qantas, Qantas cyber incident (2025-07-02)</a></li>
+    <li><a href="https://news.qantas.com/media-releases/2025/update-on-qantas-cyber-incident">Qantas, Update on Qantas cyber incident (2025-07-04)</a></li>
+    <li><a href="https://news.qantas.com/media-releases/2025/update-on-qantas-cyber-incident-wednesday-9-july-2025">Qantas, Update on Qantas cyber incident: Wednesday 9 July 2025</a></li>
+    <li><a href="https://news.qantas.com/qantas-responds/2025/update-on-july-cyber-incident">Qantas, Update on July cyber incident (2025-10-12)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/user-admin-consent-overview">Microsoft Learn, User and admin consent in Microsoft Entra ID</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview">Microsoft Learn, Scheduled analytics rules in Microsoft Sentinel</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview">Microsoft Learn, What is Zero Trust?</a></li>
+  </ol>
+  <p class="note">以上連結於 2026 年 12 月 2 日確認可正常開啟。</p>
+</section>
+
+</div></div>
+
+<div id="bar">
+  <button class="btn" id="prev" aria-label="上一頁">←</button>
+  <span id="count"></span>
+  <button class="btn" id="next" aria-label="下一頁">→</button>
+  <span class="sp"></span>
+  <span id="mode">手動計票模式</span>
+  <button class="btn" id="fs">全螢幕</button>
+</div>
+
+<script>
+{
+const PRINT=/[?&]print\b/.test(location.search);
+if(PRINT)document.documentElement.classList.add('print');
+const deck=document.getElementById('deck');
+const S=[...deck.querySelectorAll('.s')];
+const $=id=>document.getElementById(id);
+const N=S.length;
+
+// footer + tag
+S.forEach((s,i)=>{const f=document.createElement('div');f.className='foot';f.innerHTML=`<span>Qantas 2025 資安事件 · 第一組</span><span>${s.dataset.t}</span><span>${String(i+1).padStart(2,'0')} / ${N}</span>`;s.append(f);const t=document.createElement('span');t.className='ptag';t.textContent=s.dataset.p;s.append(t)});
+
+// illustrations
+const phone=`<svg viewBox="0 0 400 400" role="img" aria-label="來電中的手機"><circle cx="200" cy="205" r="160" fill="#F7E9A6"/>
+<g fill="none" stroke="#2A2522" stroke-width="3" stroke-linecap="round"><path class="wave" d="M300 110 q22 30 0 60"/><path class="wave b" d="M322 92 q36 48 0 96"/><path class="wave" d="M100 110 q-22 30 0 60"/><path class="wave b" d="M78 92 q-36 48 0 96"/></g>
+<rect x="138" y="58" width="124" height="250" rx="20" fill="#FAF6EE" stroke="#2A2522" stroke-width="3"/>
+<rect x="150" y="80" width="100" height="196" rx="6" fill="#F3EDE2"/>
+<circle cx="200" cy="130" r="24" fill="#FAF6EE" stroke="#2A2522" stroke-width="2.5"/><text x="200" y="137" text-anchor="middle" font-size="18" font-weight="900" fill="#2A2522" font-family="Noto Sans TC">IT</text>
+<text x="200" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2A2522" font-family="Noto Sans TC">Qantas IT help</text>
+<text x="200" y="200" text-anchor="middle" font-size="10.5" fill="#7A6F66" font-family="Noto Sans TC">來電中…</text>
+<circle cx="174" cy="246" r="14" fill="#B03A2E"/><circle cx="226" cy="246" r="14" fill="#3F6B5E"/>
+<rect x="186" y="66" width="28" height="5" rx="2.5" fill="#2A2522"/><path d="M120 330 h160" stroke="#2A2522" stroke-width="3" stroke-linecap="round" opacity=".25"/></svg>`;
+document.querySelectorAll('[data-ill=phone]').forEach(e=>e.innerHTML=phone);
+
+// ===== polls (live system plugs in via window.Polls) =====
+const polls={};
+const pct=(a,t)=>t?Math.round(a/t*100):0;
+function buildPoll(el){
+  const id=el.dataset.poll,opts=JSON.parse(el.dataset.opts),two=opts.length===2;
+  el.innerHTML=`<div class="pmeta"><span class="pq"></span><span>已投 <b class="tot">0</b> 票</span></div>`+
+   (two?`<div class="splitlab"><span class="sl0"></span><span class="sl1"></span></div><div class="split"><i style="width:50%"></i><i style="width:50%"></i></div>`:'')+
+   `<div class="teams" style="grid-template-columns:${two?'1fr 1fr':'1fr'}">${opts.map((o,i)=>`<div class="team" data-i="${i}"><div class="thead"><span class="t"></span><span class="ctl"><button aria-label="減少">−</button><button aria-label="增加">+</button></span><span class="n">0</span></div>${two?'':'<div class="bar"><i></i></div>'}<div class="chips"></div></div>`).join('')}</div>`;
+  el.querySelector('.pq').textContent=el.dataset.q;
+  el.querySelectorAll('.team').forEach((t,i)=>t.querySelector('.t').textContent=opts[i]);
+  const p={id,el,opts,manual:opts.map(()=>0),votes:null};
+  el.querySelectorAll('.team').forEach((t,i)=>{const [m,pl]=t.querySelectorAll('.ctl button');m.onclick=()=>{p.manual[i]=Math.max(0,p.manual[i]-1);draw(p)};pl.onclick=()=>{p.manual[i]++;draw(p)}});
+  polls[id]=p;draw(p);
+}
+function draw(p){
+  const live=!!p.votes;p.el.classList.toggle('live',live);
+  const cnt=live?p.opts.map((_,i)=>p.votes.filter(v=>v.opt===i).length):p.manual;
+  const tot=cnt.reduce((a,b)=>a+b,0);p.el.querySelector('.tot').textContent=tot;
+  const teams=p.el.querySelectorAll('.team');
+  teams.forEach((t,i)=>{t.querySelector('.n').textContent=cnt[i];const b=t.querySelector('.bar i');if(b)b.style.width=pct(cnt[i],tot)+'%';
+    const box=t.querySelector('.chips');
+    if(live){const names=p.votes.filter(v=>v.opt===i).map(v=>String(v.name||'匿名'));const have=[...box.children].map(c=>c.textContent);
+      if(names.join('\u0001')!==have.join('\u0001')){box.textContent='';names.forEach(n=>{const c=document.createElement('span');c.className='chip';c.textContent=n;box.append(c)})}}
+    else box.textContent=''});
+  if(p.opts.length===2){const [a,b]=p.el.querySelectorAll('.split i');const pa=tot?cnt[0]/tot*100:50;a.style.width=pa+'%';b.style.width=(100-pa)+'%';
+    p.el.querySelector('.sl0').textContent=`${p.opts[0].split('，')[0]} ${cnt[0]}（${pct(cnt[0],tot)}%）`;p.el.querySelector('.sl1').textContent=`${p.opts[1].split('，')[0]} ${cnt[1]}（${pct(cnt[1],tot)}%）`}
+  if(p.showOurs)teams[+p.el.dataset.ours].classList.add('win');
+}
+document.querySelectorAll('.poll').forEach(buildPoll);
+window.Polls={
+  list:()=>Object.values(polls).map(p=>({id:p.id,q:p.el.dataset.q,opts:p.opts})),
+  setVotes:(id,votes)=>{const p=polls[id];if(!p)return;p.votes=Array.isArray(votes)?votes.filter(v=>v&&Number.isInteger(v.opt)):null;draw(p)},
+  setMode:(live,text)=>{const m=$('mode');m.textContent=text||(live?'即時投票：已連線':'手動計票模式');m.classList.toggle('live',!!live);if(!live)Object.values(polls).forEach(p=>{p.votes=null;draw(p)})},
+  setJoined:n=>document.querySelectorAll('[data-joined]').forEach(e=>e.textContent=n),
+  qrSlots:()=>[...document.querySelectorAll('[data-qr]')],
+  current:()=>{const s=S[cur].querySelector('.poll');return s?{id:s.dataset.poll,q:s.dataset.q,opts:JSON.parse(s.dataset.opts)}:null}
+};
+
+// ===== navigation =====
+let cur=0;const steps={};
+function fit(){if(PRINT)return;const w=innerWidth,h=innerHeight-52;deck.style.transform=`scale(${Math.min(w/1280,h/720)*.97})`}
+function show(i,silent){const prev=cur;cur=Math.max(0,Math.min(N-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));$('count').textContent=(cur+1)+' / '+N;try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  if(!silent&&prev!==cur)document.dispatchEvent(new CustomEvent('slidechange',{detail:{index:cur,poll:Polls.current()}}))}
+addEventListener('resize',fit);fit();
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('button');
+  if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!b)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==='ArrowDown'||(e.key==='Enter'&&!b)){const k=S[cur].dataset.step;if(k){e.preventDefault();steps[k]()}}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1)});
+$('fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$('fs').textContent='無法全螢幕'}};
+
+// ===== chat =====
+const L=[
+ {w:'t',x:'你好，這裡是 Qantas IT help。我們這邊看到你的系統可能有點狀況，想跟你確認一下。',f:'主動打來說「你有問題」，製造需要配合的理由'},
+ {w:'m',x:'喔？是什麼問題？'},
+ {w:'t',x:'不是什麼大事，我這邊有一張 IT 工單要關閉，需要你配合完成幾個步驟。',f:'用「關閉工單」包裝要求，卻沒有可查證的工單編號'},
+ {w:'t',x:'請先打開這個和 CRM 有關的網站。',f:'要求造訪他提供的網站，而非公司已知的官方入口'},
+ {w:'t',x:'照畫面上的提示把那幾個步驟做完，按確認就好，這樣工單就能關了。',f:'要求執行你不理解目的的操作，並催促完成'},
+ {w:'m',x:'好，都完成了。'},
+ {w:'t',x:'謝謝你的配合，祝你今天順利！'},
+ {w:'s',x:'這時，你的 CRM 工作環境已經連上攻擊者的資料擷取工具。'}];
+const bub=(l,i)=>`<div class="msg ${l.w==='m'?'me':l.w==='s'?'sys':''}" data-i="${i}"><small>${l.w==='m'?'你（客服）':l.w==='s'?'':'Qantas IT help'}</small>${l.x}${l.f?`<div class="why">⚑ ${l.f}</div>`:''}</div>`;
+$('chat1').innerHTML=L.map(bub).join('');const m1=[...$('chat1').children];let ci=0;
+steps.chat=()=>{if(ci<m1.length)m1[ci++].classList.add('show');else show(cur+1)};$('chatBtn').onclick=steps.chat;
+$('chat2').innerHTML=L.slice(0,7).map(bub).join('');const m2=[...$('chat2').children];
+const fc=()=>$('flagN').textContent=m2.filter(m=>m.classList.contains('flag')).length;
+const flag=m=>{L[+m.dataset.i].f?m.classList.add('flag'):m.classList.add('dim');fc()};
+m2.forEach(m=>{m.tabIndex=0;m.setAttribute('role','button');m.onclick=()=>flag(m);m.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();flag(m)}}});
+$('flagAll').onclick=()=>m2.forEach(m=>{if(L[+m.dataset.i].f)m.classList.add('flag');fc()});
+
+// ===== reveal =====
+let rv=false;const T=5670000;
+steps.reveal=()=>{if(rv)return show(cur+1);rv=true;$('revealBtn').textContent='下一頁 →';const el=$('bigNum');
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=T.toLocaleString('en-US');return}
+ const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1800);el.textContent=Math.round(T*(1-(1-p)**3)).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+$('revealBtn').onclick=steps.reveal;
+
+// ===== route =====
+const R=[
+ {n:'Entry Point',z:'Vishing 來電',c:'',d:'攻擊者致電海外第三方客服人員，自稱「Qantas IT help」。以內部 IT 身分接近，比陌生人更容易取得信任。'},
+ {n:'Execution',z:'誘導操作',c:'',d:'以「關閉 IT 工單」為由，引導客服造訪與 CRM 有關的網站並完成一系列操作。配合 IT 排除問題是日常工作，不易察覺。'},
+ {n:'Privilege Escalation',z:'權限延伸（本案關鍵）',c:'k',d:'CRM 預設允許一般使用者授權第三方應用程式，客服的工作環境因此連上攻擊者的資料擷取工具。攻擊者沒有升級成管理員，而是讓外部工具繼承客服原本的讀取權限。'},
+ {n:'Lateral Movement',z:'官方未揭露',c:'ghost',d:'官方未揭露橫向移動。攻擊者直接沿用客服既有的 CRM 讀取範圍；Qantas 表示其他系統仍然安全。我們不自行補上未經證實的步驟。'},
+ {n:'Data Exfiltration',z:'約 567 萬筆',c:'k',d:'擷取客服可讀的客戶聯絡資料。6/28 當天就有異常登入警示，6/30 才被注意並通報資安團隊，隨後凍結帳號、撤銷存取。10/12 資料遭犯罪者公開。'}];
+$('route').innerHTML=R.map((r,i)=>`<button class="stn ${r.c}" data-i="${i}"><i>${i+1}</i><b>${r.n}</b><span>${r.z}</span></button>`).join('');
+const sb=[...$('route').children];let ri=-1;
+const st=i=>{ri=i;sb.forEach((b,j)=>b.classList.toggle('on',j===i));$('routeDetail').innerHTML=`<h3>第 ${i+1} 站　${R[i].n}｜${R[i].z}</h3><p>${R[i].d}</p>`};
+sb.forEach(b=>b.onclick=()=>st(+b.dataset.i));
+steps.route=()=>{ri<R.length-1?st(ri+1):show(cur+1)};
+$('routeDetail').innerHTML='<h3>從第 1 站開始</h3><p>五站之中，攻擊者沒有破解任何一個系統。</p>';
+
+// ===== timeline & fields =====
+const TL=[['2025/6/28','電話詐騙成功、CRM 連上攻擊者工具；同日出現異常登入嘗試警示',1],['2025/6/30','CRM 負責人員注意警示並通報資安團隊；凍結帳號、撤銷存取',1],['2025/7/2','對外公告，平台約 600 萬名客戶紀錄；通報 ACSC、OAIC、聯邦警察'],['2025/7/4','未再發現威脅活動；常客帳戶異動加強驗證；提醒注意冒名詐騙'],['2025/7/9','去重後約 570 萬名獨特客戶，公布欄位並逐一通知'],['2025/10/12','犯罪者公開遭竊資料；Qantas 取得法院禁制令',1],['2026','OAIC 初步查詢（2025/7/11–2026/6/1）結案，未啟動正式調查']];
+$('tl').innerHTML=TL.map(e=>`<div class="ev ${e[2]?'k':''}"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('');
+const FD=[['常客會員編號',280],['地址',130],['僅姓名＋Email',120],['出生日期',110],['電話',90],['性別',40],['餐飲偏好',1]];
+$('fields').innerHTML=FD.map((f,i)=>`<div class="hb"><span>${f[0]}</span><div class="b ${i?'l':''}" style="width:${Math.max(.6,f[1]/280*100)}%"></div><span class="v">${f[1]} 萬</span></div>`).join('');
+
+// ===== permission switches =====
+const on=b=>b.getAttribute('aria-pressed')==='true';
+const draw2=()=>{const r=on($('swR')),a=on($('swA')),c=on($('swC'));let v,w,blk;
+ if(c){v='攻擊失敗';w='回撥官方服務台查無此工單，電話階段就被拆穿。';blk=0}
+ else if(!a){v='攻擊失敗';w='客服沒有權限授權外部應用程式，只能送出申請等管理員審核，攻擊在第 ③ 站中斷。';blk=2}
+ else{v='資料外洩';w=r?'RBAC 只限制「看什麼」，外部工具照樣繼承客服可讀的所有客戶資料。':'沒有 RBAC 更糟：外部工具能讀到的範圍更大。';blk=-1}
+ const n=['假冒 IT 來電','客服帳號','CRM 授權','擷取工具'];
+ $('path').innerHTML=n.map((x,i)=>`<span class="node ${blk<0&&i>1?'k':''}" style="${blk>=0&&i>blk?'opacity:.3':''}">${x}</span>${i<3?`<span class="arr ${i===blk?'x':''}">${i===blk?'✕':'→'}</span>`:''}`).join('');
+ $('verdict').textContent=v;$('verdict').style.color=blk<0?'var(--red)':'var(--green)';$('why').textContent=w};
+['swR','swA','swC'].forEach(k=>$(k).onclick=()=>{$(k).setAttribute('aria-pressed',!on($(k)));draw2()});draw2();
+
+// ===== sentinel =====
+const sig=[...document.querySelectorAll('.sig')];
+const sim=()=>{const [a,b,c]=sig.map(on);let s,t,col,acts=[];
+ if(a&&b&&c){s='高・自動回應';col='#B03A2E';t='A＋B＋C 全部成立：產生高嚴重性 Incident，並自動執行 Playbook。';acts=['撤銷該應用程式授權','終止工作階段並暫停帳號','通知 SOC 與第三方供應商主管','保全日誌供調查']}
+ else if(b&&c){s='高';col='#B03A2E';t='B＋C 成立：產生高嚴重性 Incident，交由 SOC 分析師確認。';acts=['確認後一鍵撤銷授權','比對是否還有其他入侵跡象']}
+ else if(b){s='中';col='#C9A227';t='只有新授權：記錄並請管理員審核該應用程式。';acts=['檢查發行者與權限範圍']}
+ else if(a){s='低';col='#3F6B5E';t='只有異常登入：交由 Entra ID 風險登入策略處理。';acts=['要求 MFA 或封鎖登入']}
+ else if(c){s='低';col='#3F6B5E';t='只有大量讀取：可能是旺季正常業務，列入觀察。';acts=['與該帳號歷史行為比對']}
+ else{s='無警示';col='#7A6F66';t='沒有可疑訊號。'}
+ $('sev').textContent=s;$('sev').style.background=col;$('sevTxt').textContent=t;$('acts').innerHTML=acts.map(x=>`<li>${x}</li>`).join('')};
+sig.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',!on(b));sim()});sim();
+
+// ===== ours =====
+const ours=()=>{$('ours').hidden=false;const p=polls.p3;p.showOurs=true;draw(p)};
+$('oursBtn').onclick=ours;
+
+// ===== print mode: final states =====
+if(PRINT){S.forEach(s=>s.classList.add('on'));m1.forEach(m=>m.classList.add('show'));$('chatBtn').hidden=true;$('bigNum').textContent=T.toLocaleString('en-US');$('revealBtn').hidden=true;m2.forEach(m=>{if(L[+m.dataset.i].f)m.classList.add('flag')});fc();$('flagAll').hidden=true;st(2);ours();$('oursBtn').hidden=true;document.querySelectorAll('.ctl').forEach(c=>c.style.display='none')}
+else{const h=parseInt(location.hash.slice(1));show(h>0?h-1:0,true)}
+}
+</script>
+<!-- 即時投票由 live.js 接上（見 Codex 規格）。沒有 live.js 時，簡報以手動計票模式運作。 -->
+<script src="config.js" onerror="void 0"></script>
+<script src="live.js" onerror="void 0"></script>
+</body>
+</html>
