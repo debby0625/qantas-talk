@@ -596,7 +596,7 @@ const draw2=()=>{const r=on($('swR')),a=on($('swA')),c=on($('swC'));let v,w,blk;
 // ===== sentinel =====
 const sig=[...document.querySelectorAll('.sig')];
 const sim=()=>{const [a,b]=sig.map(on);if(!b)sig[2].setAttribute('aria-pressed','false');sig[2].disabled=!b;const c=b&&on(sig[2]);let s,t,col,acts=[];
- if(a&&b&&c){s='高・優先處理';col='#B03A2E';t='A＋B＋C 成立：高嚴重性事件，依預先核准政策評估 Playbook。';acts=['先保全證據並通知 SOC','確認 CRM API 與管理權限後撤銷可疑連接','限制帳號、撤銷相關工作階段','驗證資料讀取停止；不支援時轉人工']}
+ if(a&&b&&c){s='高・優先處理';col='#B03A2E';t='A＋B＋C 全部成立：產生高嚴重性 Incident，優先調查，並依預先核准的政策執行回應。';acts=['先保全證據並通知 SOC','確認 CRM API 與管理權限後撤銷可疑連接','限制帳號、撤銷相關工作階段','驗證資料讀取停止；不支援時轉人工']}
  else if(b&&c){s='高';col='#B03A2E';t='B＋C 成立：即使沒有異常登入，也建立高嚴重性事件。';acts=['保全授權與讀取紀錄','交由 SOC 確認並依政策處置']}
  else if(b){s='中・授權風險';col='#927113';t='B 成立：產生授權風險警示，不等待異常登入。';acts=['確認業務需求、發行者與權限範圍']}
  else if(a){s='登入風險';col='#3F6B5E';t='僅有 A：交由獨立登入風險規則處理。';acts=['依風險與政策要求額外驗證或限制存取']}
