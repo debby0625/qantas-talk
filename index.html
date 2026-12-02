@@ -98,7 +98,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .pick .msg{cursor:pointer}
 .big{font-weight:900;font-size:150px;line-height:1;color:var(--red);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 /* route */
-.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-top:6px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;margin-top:6px}
 .route::before{content:"";position:absolute;left:10%;right:10%;top:34px;border-top:2.5px dashed var(--ink)}
 .stn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;text-align:center}
 .stn i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:26px;background:var(--paper);border:2.5px solid var(--ink);transition:.25s}
@@ -138,6 +138,14 @@ table.t th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px;fo
 table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
 ol.refs{margin:0;padding-left:1.4em;font-size:15px;line-height:1.6;letter-spacing:.01em}
 ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhere}
+/* Content revisions preserve the deck and live-poll interfaces. */
+.sw button:disabled{opacity:.35;cursor:not-allowed}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;row-gap:8px}
+.s[data-t="參考資料"] ol.refs{font-size:14px;line-height:1.55}
+.s[data-t="應用程式授權與資料外洩"] .row{gap:28px}
+.s[data-t="應用程式授權與資料外洩"] .stack{gap:10px}
+.s[data-t="應用程式授權與資料外洩"] .card{padding:10px 14px}
+.s[data-t="應用程式授權與資料外洩"] .ev{font-size:14px;padding:4px 0}
 /* control bar */
 #bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14px;color:var(--mute)}
 #bar .btn{min-height:34px;padding:2px 12px;font-size:14px;border-color:var(--line)}
@@ -162,8 +170,8 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
 <section class="s" data-p="P.01" data-t="封面">
   <div class="row" style="align-items:center">
     <div class="stack" style="gap:20px">
-      <p class="sub">資訊安全期末報告　第一組</p>
-      <h1>一通電話，<br><em>五百萬筆個資。</em></h1>
+      <p class="sub">雲端應用安全期末報告　第一組</p>
+      <h1>一通電話，<br><em>570 萬筆紀錄。</em></h1>
       <p class="sub" style="color:var(--ink)">Qantas（澳洲航空）2025 年<br>第三方客服平台 Vishing 資料外洩事件</p>
       <div class="members"><span>蔡岦翔<b>B11209048</b></span><span>蔡逸盈<b>B11309027</b></span><span>范閎凱<b>B11309040</b></span></div>
     </div>
@@ -179,7 +187,7 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
   <div class="row" style="align-items:center">
     <div class="stack" style="gap:18px">
       <h2>你是航空公司的客服。<br><em>電話響了。</em></h2>
-      <p class="sub">來電顯示是公司 IT 部門，你正忙著處理旅客的行李問題。</p>
+      <p class="sub">教學情境：你正處理旅客的行李問題，有人來電自稱公司 IT。</p>
       <div class="poll" data-poll="p1" data-q="你會接這通電話嗎？" data-opts='["接，IT 打來應該是正事","不接，等等再說"]'></div>
     </div>
     <div class="ill ring" data-ill="phone" style="max-width:400px;margin:0 auto"></div>
@@ -203,7 +211,7 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
   <h2>換作是你，<em>會照著做嗎？</em></h2>
   <div class="row">
     <div class="poll" data-poll="p2" data-q="換作是你，會照著他的指示做嗎？" data-opts='["A 會，IT 說要關工單","B 不會，直接掛掉","C 先掛掉，自己回撥 IT 服務台確認"]'></div>
-    <div class="card butter"><h3>想一想</h3><p>他沒有要你的密碼，也沒有要你下載可疑檔案。他只要你在每天都在用的系統上「按幾個步驟」。這跟資安課常講的「不要給密碼」有什麼不同？</p></div>
+    <div class="card butter"><h3>想一想</h3><p>在這段示意對話裡，對方要求的是「配合操作」，而非直接索取密碼。只防帳密遭竊，能否涵蓋合法工作階段內的授權風險？</p></div>
   </div>
 </section>
 
@@ -211,7 +219,7 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
 <section class="s" data-p="開場" data-t="揭曉" data-step="reveal">
   <h2>這不是假設題。<br><em>2025 年 6 月 28 日，這通電話真的打了。</em></h2>
   <div class="big" id="bigNum">0</div>
-  <p class="sub" style="color:var(--ink)">筆客戶紀錄外洩，其中約 512 萬名是澳洲人。<b>攻擊者沒有破解任何一組密碼。</b></p>
+  <p class="sub" style="color:var(--ink)">筆客戶紀錄受到影響（OAIC 約數）；Qantas 公告約 570 萬。<b>已確認路徑是電話誘導與外部程式連接，密碼破解未獲公開資料證實。</b></p>
   <button class="btn r" id="revealBtn" style="align-self:flex-start">揭曉數字 ↓</button>
 </section>
 
@@ -221,7 +229,7 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
   <div class="row">
     <div class="stack">
       <div class="card"><h3>事件簡介</h3><p>攻擊者打電話假冒公司 IT，誘導海外第三方客服人員在 CRM 上操作，把客戶資料連接到攻擊者的擷取工具，約 567 萬筆紀錄外洩。</p></div>
-      <div class="card"><h3>公司簡介</h3><p>Qantas Airways，澳洲最大的航空公司，經營 Qantas Frequent Flyer 常客計畫；部分海外客服中心由第三方供應商營運。</p></div>
+      <div class="card"><h3>公司簡介</h3><p>Qantas Airways，澳洲旗艦航空公司，經營 Qantas Frequent Flyer 常客計畫；部分海外客服中心由第三方供應商營運。</p></div>
       <div class="card"><h3>未受影響</h3><p>航班營運與飛航安全；Qantas 表示其他系統仍然安全。</p></div>
     </div>
     <div class="stack">
@@ -238,10 +246,10 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
 
 <!-- 7 -->
 <section class="s" data-p="P.03" data-t="攻擊路徑圖" data-step="route">
-  <h2>攻擊路徑圖：<em>沒有破解，只有授權。</em></h2>
+  <h2>四階段攻擊鏈：<em>合法操作如何被濫用。</em></h2>
   <div class="route" id="route"></div>
   <div class="card detail" id="routeDetail"></div>
-  <p class="note">依 OAIC 報告與 Qantas 官方公告重建。虛線為官方未揭露的階段，不代表已發生。後續：2025/10/12 犯罪者公開遭竊資料。點站點或按 ↓ 前進。</p>
+  <p class="note">依 OAIC 與 Qantas 資料重建。提權、橫向移動與具體權杖流程未獲公開資料證實，另列為證據限制。點站點或按 ↓ 前進。</p>
 </section>
 
 <!-- 8 -->
@@ -251,21 +259,21 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
     <div class="chat pick" id="chat2"></div>
     <div class="stack">
       <p class="sub">請台下喊出可疑的句子，講者點選揭曉。</p>
-      <div class="card butter"><h3>已找到 <span id="flagN">0</span> / 4 面紅旗</h3><p>真正的 IT 會有工單編號，而且你可以透過官方管道回撥確認。</p></div>
-      <div class="card"><h3>手法：假冒權威（Pretexting）</h3><p>以內部 IT 身分接近、以「關工單」包裝要求。員工沒有交出密碼，而是被說服執行看似合法的操作。</p></div>
+      <div class="card butter"><h3>已找到 <span id="flagN">0</span> / 4 面紅旗</h3><p>本組建議：從官方工單與獨立回撥核實要求，不能只相信來電身分。</p></div>
+      <div class="card"><h3>手法：假冒權威（Pretexting）</h3><p>以 IT 身分建立信任，再以「關工單」要求操作。紅旗細節為教學示意，不是真實通話逐字紀錄。</p></div>
       <button class="btn" id="flagAll" style="justify-self:start">全部揭曉</button>
     </div>
   </div>
 </section>
 
 <!-- 9 -->
-<section class="s" data-p="P.05" data-t="權限延伸與資料外洩">
-  <h2>拿到權限的方式，<em>是讓客服按下「允許」。</em></h2>
+<section class="s" data-p="P.05" data-t="應用程式授權與資料外洩">
+  <h2>關鍵在於，<em>建立外部工具連接。</em></h2>
   <div class="row">
     <div class="stack">
       <div class="flow"><span class="node">客服帳號</span><span class="arr">→</span><span class="node k">CRM 授權第三方應用程式</span><span class="arr">→</span><span class="node k">攻擊者擷取工具</span><span class="arr">→</span><span class="node">客戶資料流出</span></div>
-      <div class="card red"><h3>Privilege Escalation → 權限延伸</h3><p>CRM 當時預設允許一般使用者授權第三方應用程式。攻擊者沒有升級成管理員，而是讓外部工具繼承客服原本可讀的資料範圍。供應商事後已對所有客戶修改此預設。</p></div>
-      <div class="card"><h3>Lateral Movement</h3><p>官方未揭露橫向移動；攻擊者直接沿用客服既有的 CRM 讀取範圍。</p></div>
+      <div class="card red"><h3>第三方應用程式授權濫用</h3><p>CRM 預設允許一般使用者建立第三方連接，使攻擊者工具取得客服原有權限內的資料。供應商事後調整此預設。具體權杖與協定未公開，不推定特定 OAuth 流程。</p></div>
+      <div class="card"><h3>提權與橫向移動</h3><p>兩者均未獲公開資料證實，不列入已確認路徑，也不能斷言完全未發生。</p></div>
       <div class="card"><h3>Data Exfiltration</h3><p>姓名、Email、常客會員資訊，部分含地址、生日、電話，約 567 萬筆。</p></div>
     </div>
     <div class="tl" id="tl"></div>
@@ -279,14 +287,14 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
     <div class="stack" style="gap:8px">
       <p class="note">外洩欄位筆數（萬，約）。欄位會重疊，不可相加。依 Qantas 2025/7/9 公告</p>
       <div id="fields" class="stack" style="gap:7px"></div>
-      <p class="note" style="margin-top:6px">600 萬（7/2 初估）→ 570 萬（7/9 去重）→ 567 萬（OAIC）是同一事件不同時間的統計。</p>
+      <p class="note" style="margin-top:6px">600 萬為平台規模；570 萬為去重公告，OAIC 另採約 567 萬筆。以獨立 Email 計算紀錄，一人可有多筆，不能當成精確人數。</p>
     </div>
     <table class="t">
       <tr><th style="width:6.5em">面向</th><th>影響</th></tr>
-      <tr><td>外洩資料量</td><td>約 567 萬筆紀錄；信用卡、財務、護照、密碼、PIN 未外洩</td></tr>
-      <tr><td>停機時間</td><td>無，未影響航班營運與飛航安全</td></tr>
+      <tr><td>外洩資料量</td><td>約 567 萬筆；信用卡、財務及護照資料未存於該系統；密碼、PIN 與登入資料未遭存取</td></tr>
+      <tr><td>停機時間</td><td>航班營運與飛航安全未受影響；客服平台精確停機時數未公開</td></tr>
       <tr><td>金錢損失</td><td>未公開；可見成本有 24 小時支援專線、身分保護服務、法院禁制令</td></tr>
-      <tr><td>法規合規</td><td>適用澳洲隱私法：OAIC 依 APP 1、8、11 初步查詢後結案，未啟動正式調查，但不代表全面背書</td></tr>
+      <tr><td>法規合規</td><td>OAIC 依 APP 1、8、11 初步查詢，當時未啟動主動調查；不是最終法律裁定，申訴另依程序處理</td></tr>
       <tr><td>品牌服務</td><td>10/12 資料遭公開，冒名詐騙風險上升；執行長公開致歉</td></tr>
     </table>
   </div>
@@ -299,8 +307,8 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
     <div class="stack" style="gap:10px">
       <div class="sw"><span><b>RBAC 角色權限</b><small>客服只能看職務所需資料</small></span><button id="swR" aria-pressed="true" aria-label="RBAC"></button></div>
       <div class="sw"><span><b>一般使用者可授權第三方應用程式</b><small>CRM 當時的預設設定</small></span><button id="swA" aria-pressed="true" aria-label="第三方授權"></button></div>
-      <div class="sw"><span><b>IT 來電須回撥驗證</b><small>服務台身分確認流程</small></span><button id="swC" aria-pressed="false" aria-label="回撥驗證"></button></div>
-      <p class="note">OAIC 指出：RBAC 無法阻止此次攻擊；即使有標準訓練，攻擊仍可能得逞。</p>
+      <div class="sw"><span><b>IT 來電須回撥驗證</b><small>假設性控制；不代表 Qantas 原本沒有此制度</small></span><button id="swC" aria-pressed="false" aria-label="回撥驗證"></button></div>
+      <p class="note">本頁為控制效果的教學模擬，非 Qantas 實際設定重現。既有 RBAC 未阻止此次連接；其他部署的效果須另外驗證。</p>
     </div>
     <div class="card" style="display:grid;gap:14px;padding:20px">
       <div class="flow" id="path"></div>
@@ -314,10 +322,10 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
 <section class="s" data-p="P.08" data-t="根本原因">
   <h2>不是什麼都沒做，<br><em>而是控制沒蓋到縫隙。</em></h2>
   <div class="grid4">
-    <div class="card red"><h3><span class="lab">可避免</span>權限控管不當</h3><p>CRM 預設允許一般使用者授權第三方應用程式，這是 OAIC 指出的技術成因。改成管理員核准，攻擊就會在第 ③ 站失敗。</p></div>
-    <div class="card red"><h3><span class="lab">可避免</span>社交工程防禦不足</h3><p>IT 來電沒有強制驗證流程，口頭宣稱就取得配合；訓練沒有涵蓋「被要求授權應用程式」的情境。</p></div>
-    <div class="card"><h3><span class="lab m">落差</span>RBAC ≠ 應用程式授權控管</h3><p>RBAC 管「看什麼」，不管「交給誰」，不能因為有 RBAC 就以為外流途徑都受控。</p></div>
-    <div class="card"><h3><span class="lab m">落差</span>第三方供應鏈管理</h3><p>停在契約與年度稽核，沒有日常檢查外部人員在 SaaS 上實際能做什麼；警示也約兩天後才升級。</p></div>
+    <div class="card red"><h3><span class="lab">已確認</span>CRM 預設允許外部連接</h3><p>OAIC 指出此設定是直接技術因素。限制未核准程式並審查既有整合，可降低風險；須涵蓋 CRM 實際機制及替代管道。</p></div>
+    <div class="card red"><h3><span class="lab">已確認</span>冒名支援成功誘導操作</h3><p>客服受到電話誘導。既有回撥與工單制度未完整公開，不能斷言完全不存在；可加入高風險操作驗證及情境演練。</p></div>
+    <div class="card"><h3><span class="lab m">落差</span>RBAC ≠ 應用程式授權控管</h3><p>RBAC 依角色管理資源與操作。本案仍須檢查建立整合的能力、應用程式權限與外部資料流。</p></div>
+    <div class="card"><h3><span class="lab m">落差</span>第三方供應鏈管理</h3><p>已有供應商評估、稽核與契約要求；改善方向是持續檢視權限、整合與預設值。警示至通報的日期差，不證明缺少 SIEM。</p></div>
   </div>
   <p class="note">事前已有：供應商稽核、定期資安訓練、RBAC、ISO 27001 契約要求、事件應變機制（OAIC）。</p>
 </section>
@@ -327,9 +335,9 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
   <h2>課程連結①：<em>身分這一關怎麼守？</em></h2>
   <p class="note" style="margin-top:-10px">假設性防禦設計，Qantas 實際技術架構未公開。</p>
   <div class="grid3">
-    <div class="card green"><h3>Microsoft Entra ID</h3><p><b>使用者同意設定</b>：停用一般使用者自行同意應用程式，改走「管理員同意工作流程」，由使用者申請、管理員審核 → 擋下第 ③ 站。若 CRM 用自己的連接機制，要在 CRM 上做同等設定。</p></div>
+    <div class="card green"><h3>Microsoft Entra ID</h3><p><b>使用者同意設定</b>：停用一般使用者自行同意應用程式，改走「管理員同意工作流程」，由使用者申請、管理員審查。只有由 Entra 管理的權限才受其政策控制；SSO 不等於治理全部 CRM 連接。</p></div>
     <div class="card"><h3>Conditional Access</h3><p>只允許受管理、合規的裝置存取客服系統；高風險登入（Entra Identity Protection 判定）要求額外驗證或封鎖；對高敏感應用程式設更嚴格條件。</p></div>
-    <div class="card"><h3>MFA 的極限</h3><p>MFA 驗證「誰在登入」，管不到登入後被誘導的操作。所以授權應用程式、匯出資料這類高風險動作，要再要求一次驗證。</p></div>
+    <div class="card"><h3>MFA 的極限</h3><p>MFA 降低憑證被盜後登入的風險，不能保證登入後的操作安全。授權或匯出若要再次驗證，須確認 SaaS 與身分平台支援。</p></div>
   </div>
 </section>
 
@@ -338,17 +346,17 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
   <h2>課程連結②：<em>擋不住，也要抓得到。</em></h2>
   <div class="row even">
     <div class="stack">
-      <div class="card"><h3>Microsoft Sentinel（SIEM／SOAR）</h3><p>收集登入、應用程式授權、CRM 存取日誌，關聯「異常登入 → 新授權 → 大量讀取」，用 Playbook 自動撤銷授權，縮小第 ⑤ 站的損害。</p></div>
-      <div class="card"><h3>Defender XDR</h3><p>Defender for Cloud Apps 監看 SaaS 上可疑的 OAuth 授權與大量下載，產生 Incident，自動撤銷應用程式權限，並把帳號標記為已遭入侵。</p></div>
-      <div class="card"><h3>Service Trust Portal</h3><p>選用 SaaS 時查閱稽核報告與合規文件，確認預設安全設定與事件通報責任。</p></div>
+      <div class="card"><h3>Microsoft Sentinel（SIEM／SOAR）</h3><p>關聯登入、授權與 CRM 讀取日誌，產生事件並以 Playbook 協調處置；撤銷連接須有 CRM API 與權限，否則轉人工。</p></div>
+      <div class="card"><h3>Defender XDR</h3><p>Defender for Cloud Apps 可在受支援且已連接的 SaaS 監控活動；XDR 整合相關警示。偵測與回應依方案、連接器及權限而定。</p></div>
+      <div class="card"><h3>Service Trust Portal</h3><p>提供 Microsoft 雲端服務的合規與稽核文件。其他 CRM 仍須向供應商取證，並核對實際設定與通報責任。</p></div>
     </div>
     <div class="stack">
       <h3 style="margin:0;font-size:20px">Zero Trust 零信任</h3>
       <table class="t">
-        <tr><th>原則</th><th>本案被忽略</th><th>若落實</th></tr>
-        <tr><td><b>明確驗證</b></td><td>只憑一句「我是 IT」就配合</td><td>擋第 ①② 站</td></tr>
-        <tr><td><b>最小權限</b></td><td>客服能授權第三方應用程式</td><td class="red" style="color:var(--red);font-weight:700">擋第 ③ 站（最關鍵）</td></tr>
-        <tr><td><b>假設入侵</b></td><td>警示沒有即時關聯</td><td>縮小第 ⑤ 站</td></tr>
+        <tr><th>原則</th><th>防禦分析</th><th>可降低風險</th></tr>
+        <tr><td><b>明確驗證</b></td><td>核實支援身分與操作意圖</td><td>第 ①② 階段</td></tr>
+        <tr><td><b>最小權限</b></td><td>客服能授權第三方應用程式</td><td class="red" style="color:var(--red);font-weight:700">限制第 ③ 階段</td></tr>
+        <tr><td><b>假設入侵</b></td><td>整合偵測與撤銷驗證</td><td>縮小第 ④ 階段影響</td></tr>
       </table>
     </div>
   </div>
@@ -359,9 +367,9 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
   <h2>改善建議①：<em>技術面。</em></h2>
   <div class="grid4">
     <div class="card green"><h3><span class="lab g">第一優先</span>關閉使用者自行授權</h3><p>管理員核准＋允許清單；定期檢視並撤銷不必要的整合。對應根因：權限控管不當。</p></div>
-    <div class="card"><h3>高風險操作再驗證</h3><p>授權應用程式、匯出資料時重新 MFA 或主管核准；以條件式存取限制只有受管理裝置能登入 CRM。</p></div>
+    <div class="card"><h3>高風險操作再驗證</h3><p>平台支援下對授權、匯出要求額外驗證或核准；條件式存取限制不合規裝置與高風險登入。</p></div>
     <div class="card"><h3>限制資料讀取範圍</h3><p>細分欄位權限、限制單次查詢筆數、導入 DLP，降低一次外洩的上限。</p></div>
-    <div class="card"><h3>Sentinel＋XDR 關聯偵測</h3><p>把登入、授權、讀取三種訊號串起來，並設定自動回應，把兩天的時間差縮到幾分鐘。</p></div>
+    <div class="card"><h3>Sentinel＋XDR 關聯偵測</h3><p>關聯三種日誌並驗證回應流程，縮短偵測與處置時間；速度依匯入延遲、排程與平台能力，不能保證幾分鐘內完成。</p></div>
   </div>
 </section>
 
@@ -382,15 +390,15 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
   <div class="row">
     <div class="stack" style="gap:10px">
       <p class="note" style="margin:0">規則：客服帳號可疑授權後大量讀取客戶資料（嚴重性：高）</p>
-      <div class="sw"><span><b>A　異常登入</b><small>非典型時間地點、連續失敗 ≥ 5 次，或中高風險登入</small></span><button class="sig" aria-pressed="true" aria-label="A"></button></div>
-      <div class="sw"><span><b>B　授權未列入允許清單的應用程式</b><small>在 A 前後 2 小時內</small></span><button class="sig" aria-pressed="false" aria-label="B"></button></div>
-      <div class="sw"><span><b>C　30 分鐘讀取量 &gt; 30 日平均 10 倍</b><small>該帳號或新授權的應用程式</small></span><button class="sig" aria-pressed="false" aria-label="C"></button></div>
+      <div class="sw"><span><b>A　異常登入</b><small>如一小時內失敗 ≥ 5 次；與 B 關聯時採授權前後兩小時</small></span><button class="sig" aria-pressed="true" aria-label="A"></button></div>
+      <div class="sw"><span><b>B　授權未列入允許清單的應用程式</b><small>B 獨立成立，不以異常登入為前提</small></span><button class="sig" aria-pressed="false" aria-label="B"></button></div>
+      <div class="sw"><span><b>C　授權後 30 分鐘異常大量讀取</b><small>超過過去 30 天可比「30 分鐘視窗」均量 10 倍，且超過最低筆數門檻；須先有 B</small></span><button class="sig" aria-pressed="false" aria-label="C"></button></div>
     </div>
     <div class="card" style="display:grid;gap:10px;align-content:start;padding:20px">
       <div><span class="sev" id="sev"></span></div>
       <p id="sevTxt" style="margin:0"></p>
       <ul id="acts" style="margin:0;padding-left:1.2em;font-size:16px"></ul>
-      <p class="note">自然語言規則，非 Qantas 實際部署。前提是 CRM 能輸出授權與存取日誌；閾值需依客服工作量調整以避免誤報。</p>
+      <p class="note">教學規則，非 Qantas 實測。需有共同識別碼與完整日誌；建議每5分鐘執行、回溯至少4小時30分並預留延遲。基準缺失轉人工，門檻須校準。</p>
     </div>
   </div>
 </section>
@@ -402,7 +410,7 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
     <div class="poll" data-poll="p3" data-q="預算只夠先做一件事，你選哪個？" data-ours="0" data-opts='["① 關閉一般使用者自行授權第三方應用程式","② 全體客服再上一次資安訓練","③ 全面強制 MFA","④ 導入 SIEM 監控"]'></div>
     <div class="stack">
       <button class="btn r" id="oursBtn" style="justify-self:start">揭曉本組答案</button>
-      <div class="card green" id="ours" hidden><h3>我們選 ①，因為：</h3><p>它直接對應 OAIC 指出的成因；不依賴員工在壓力下做對判斷，下一位員工就算被騙，攻擊也會在第 ③ 站失敗；成本低，幾乎不影響客服工作。② 已經做過、③ 管不到登入後的操作、④ 是事後偵測，三者作為第二、三層防線。</p></div>
+      <div class="card green" id="ours" hidden><h3>我們選 ①，因為：</h3><p>它直接對應已揭露的技術機制，可降低人員受騙後建立未核准連接的風險。先盤點必要整合、既有授權及替代流程，再評估審查成本與客服影響；配合獨立驗證、MFA、資料限制與 SIEM。以未核准授權數、工單驗證率及偵測／回應時間驗收。</p></div>
     </div>
   </div>
 </section>
@@ -411,11 +419,11 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
 <section class="s" data-p="P.15" data-t="結論">
   <h2>別只問誰能登入，<br><em>要問登入後能把資料交給誰。</em></h2>
   <div class="row even">
-    <div class="card red" style="padding:22px"><h3>本組認為的最大教訓</h3><p style="font-size:18px">合規不等於安全。Qantas 有合理的措施，OAIC 也未啟動正式調查，資料仍然外洩。一個預設值，就是整條攻擊鏈裡最弱的一環。</p></div>
+    <div class="card red" style="padding:22px"><h3>本組認為的最大教訓</h3><p style="font-size:18px">合法身分、角色權限與應用程式授權須共同治理。OAIC 當時未啟動主動調查，不是最終法律裁定或全面合規保證；企業仍須管理 SaaS 設定、第三方作業及資料流。</p></div>
     <div class="stack">
       <div class="card"><h3>技術</h3><p>持續驗證每一個高風險動作，而不只是登入。</p></div>
       <div class="card"><h3>管理</h3><p>把第三方人員與 SaaS 預設值納入日常治理。</p></div>
-      <div class="card"><h3>使用者</h3><p>讓流程不讓人上當，而不是要求每個人永遠不被騙。</p></div>
+      <div class="card"><h3>使用者</h3><p>讓獨立驗證、技術限制與後續偵測分擔第一線人員的風險。</p></div>
     </div>
   </div>
 </section>
@@ -424,16 +432,22 @@ ol.refs a{color:var(--ink);text-decoration-color:var(--red);overflow-wrap:anywhe
 <section class="s" data-p="附錄" data-t="參考資料">
   <h2>參考資料</h2>
   <ol class="refs">
-    <li><a href="https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas">OAIC, Report into preliminary inquiries of Qantas (2026)</a></li>
-    <li><a href="https://news.qantas.com/media-releases/2025/qantas-cyber-incident">Qantas, Qantas cyber incident (2025-07-02)</a></li>
-    <li><a href="https://news.qantas.com/media-releases/2025/update-on-qantas-cyber-incident">Qantas, Update on Qantas cyber incident (2025-07-04)</a></li>
-    <li><a href="https://news.qantas.com/media-releases/2025/update-on-qantas-cyber-incident-wednesday-9-july-2025">Qantas, Update on Qantas cyber incident: Wednesday 9 July 2025</a></li>
-    <li><a href="https://news.qantas.com/qantas-responds/2025/update-on-july-cyber-incident">Qantas, Update on July cyber incident (2025-10-12)</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/user-admin-consent-overview">Microsoft Learn, User and admin consent in Microsoft Entra ID</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview">Microsoft Learn, Scheduled analytics rules in Microsoft Sentinel</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview">Microsoft Learn, What is Zero Trust?</a></li>
+    <li><a href="https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/Investigation-inquiry-reports/report-into-preliminary-inquiries-of-qantas">OAIC, “Report into preliminary inquiries of Qantas,” Jul. 16, 2026.</a></li>
+    <li><a href="https://news.qantas.com/media-releases/2025/qantas-cyber-incident">Qantas, “Qantas cyber incident,” Jul. 2, 2025.</a></li>
+    <li><a href="https://news.qantas.com/media-releases/2025/update-on-qantas-cyber-incident">Qantas, “Update on Qantas cyber incident,” Jul. 4, 2025.</a></li>
+    <li><a href="https://news.qantas.com/media-releases/2025/update-on-qantas-cyber-incident-wednesday-9-july-2025">Qantas, “Update on Qantas cyber incident: Wednesday 9 July 2025,” Jul. 9, 2025.</a></li>
+    <li><a href="https://news.qantas.com/qantas-responds/2025/update-on-july-cyber-incident">Qantas, “Update on July cyber incident,” Oct. 12, 2025.</a></li>
+    <li><a href="https://news.qantas.com/qantas-responds/2025/update-on-qantas-cyber-incident-thursday-17-july-2025">Qantas, “Update on Qantas cyber incident: Thursday 17 July 2025,” Jul. 17, 2025.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/user-admin-consent-overview">Microsoft, “Overview of user and admin consent,” Microsoft Learn.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview">Microsoft, “What is Conditional Access?” Microsoft Learn.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview">Microsoft, “Scheduled analytics rules in Microsoft Sentinel,” Microsoft Learn.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/sentinel/automation/automation">Microsoft, “Automation in Microsoft Sentinel: Security orchestration, automation, and response (SOAR),” Microsoft Learn.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender">Microsoft, “What is Microsoft Defender XDR?” Microsoft Learn.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps">Microsoft, “Microsoft Defender for Cloud Apps overview,” Microsoft Learn.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/purview/get-started-with-service-trust-portal">Microsoft, “Get started with the Microsoft Service Trust Portal,” Microsoft Learn.</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview">Microsoft, “Zero Trust as a security foundation,” Microsoft Learn.</a></li>
   </ol>
-  <p class="note">以上連結於 2026 年 12 月 2 日確認可正常開啟。</p>
+  <p class="note">資料查核日期：2026 年 12 月 2 日。官方事件資料與產品能力分開引用；本組模擬不代表 Qantas 實際部署。</p>
 </section>
 
 </div></div>
@@ -551,20 +565,19 @@ $('revealBtn').onclick=steps.reveal;
 
 // ===== route =====
 const R=[
- {n:'Entry Point',z:'Vishing 來電',c:'',d:'攻擊者致電海外第三方客服人員，自稱「Qantas IT help」。以內部 IT 身分接近，比陌生人更容易取得信任。'},
- {n:'Execution',z:'誘導操作',c:'',d:'以「關閉 IT 工單」為由，引導客服造訪與 CRM 有關的網站並完成一系列操作。配合 IT 排除問題是日常工作，不易察覺。'},
- {n:'Privilege Escalation',z:'權限延伸（本案關鍵）',c:'k',d:'CRM 預設允許一般使用者授權第三方應用程式，客服的工作環境因此連上攻擊者的資料擷取工具。攻擊者沒有升級成管理員，而是讓外部工具繼承客服原本的讀取權限。'},
- {n:'Lateral Movement',z:'官方未揭露',c:'ghost',d:'官方未揭露橫向移動。攻擊者直接沿用客服既有的 CRM 讀取範圍；Qantas 表示其他系統仍然安全。我們不自行補上未經證實的步驟。'},
- {n:'Data Exfiltration',z:'約 567 萬筆',c:'k',d:'擷取客服可讀的客戶聯絡資料。6/28 當天就有異常登入警示，6/30 才被注意並通報資安團隊，隨後凍結帳號、撤銷存取。10/12 資料遭犯罪者公開。'}];
+ {n:'Initial Contact',z:'① 語音釣魚',c:'',d:'2025/6/28，攻擊者自稱「Qantas IT help」致電海外客服。接到電話是初始接觸，不代表當下已取得系統存取權。'},
+ {n:'Induced Actions',z:'② 誘導操作',c:'',d:'以「關閉 IT 工單」要求客服造訪與 CRM 有關的網站並操作，使正常支援流程被濫用。具體畫面與每個點擊未公開。'},
+ {n:'Application Consent',z:'③ 授權濫用',c:'k',d:'CRM 預設允許使用者建立第三方連接，攻擊者工具因而取得客服原有權限內的資料。具體權杖與授權協定未公開。'},
+ {n:'Data Exfiltration',z:'④ 資料外洩',c:'k',d:'約567萬筆客戶紀錄受到影響。6/28產生異常登入警示，6/30通報資安團隊並處置；10/12確認犯罪者已公開資料。'}];
 $('route').innerHTML=R.map((r,i)=>`<button class="stn ${r.c}" data-i="${i}"><i>${i+1}</i><b>${r.n}</b><span>${r.z}</span></button>`).join('');
 const sb=[...$('route').children];let ri=-1;
 const st=i=>{ri=i;sb.forEach((b,j)=>b.classList.toggle('on',j===i));$('routeDetail').innerHTML=`<h3>第 ${i+1} 站　${R[i].n}｜${R[i].z}</h3><p>${R[i].d}</p>`};
 sb.forEach(b=>b.onclick=()=>st(+b.dataset.i));
 steps.route=()=>{ri<R.length-1?st(ri+1):show(cur+1)};
-$('routeDetail').innerHTML='<h3>從第 1 站開始</h3><p>五站之中，攻擊者沒有破解任何一個系統。</p>';
+$('routeDetail').innerHTML='<h3>從第 1 階段開始</h3><p>四階段為已確認路徑的描述性分類；不推定未公開的密碼、提權或權杖細節。</p>';
 
 // ===== timeline & fields =====
-const TL=[['2025/6/28','電話詐騙成功、CRM 連上攻擊者工具；同日出現異常登入嘗試警示',1],['2025/6/30','CRM 負責人員注意警示並通報資安團隊；凍結帳號、撤銷存取',1],['2025/7/2','對外公告，平台約 600 萬名客戶紀錄；通報 ACSC、OAIC、聯邦警察'],['2025/7/4','未再發現威脅活動；常客帳戶異動加強驗證；提醒注意冒名詐騙'],['2025/7/9','去重後約 570 萬名獨特客戶，公布欄位並逐一通知'],['2025/10/12','犯罪者公開遭竊資料；Qantas 取得法院禁制令',1],['2026','OAIC 初步查詢（2025/7/11–2026/6/1）結案，未啟動正式調查']];
+const TL=[['2025/6/28','假冒IT來電、外部工具連接；同日產生異常登入警示',1],['2025/6/30','注意警示並通報；凍結帳號、撤銷存取',1],['2025/7/2','首次公告；平台約600萬客戶服務紀錄'],['2025/7/4','加強帳戶異動驗證，提醒冒名詐騙'],['2025/7/9','去重後約570萬，通知個別受影響欄位'],['2025/7/17','取得臨時禁制令，限制遭竊資料散布'],['2025/10/12','確認資料已遭犯罪者公開',1],['2026/7/16','公布OAIC初步查詢；當時未啟動主動調查']];
 $('tl').innerHTML=TL.map(e=>`<div class="ev ${e[2]?'k':''}"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('');
 const FD=[['常客會員編號',280],['地址',130],['僅姓名＋Email',120],['出生日期',110],['電話',90],['性別',40],['餐飲偏好',1]];
 $('fields').innerHTML=FD.map((f,i)=>`<div class="hb"><span>${f[0]}</span><div class="b ${i?'l':''}" style="width:${Math.max(.6,f[1]/280*100)}%"></div><span class="v">${f[1]} 萬</span></div>`).join('');
@@ -572,23 +585,22 @@ $('fields').innerHTML=FD.map((f,i)=>`<div class="hb"><span>${f[0]}</span><div cl
 // ===== permission switches =====
 const on=b=>b.getAttribute('aria-pressed')==='true';
 const draw2=()=>{const r=on($('swR')),a=on($('swA')),c=on($('swC'));let v,w,blk;
- if(c){v='攻擊失敗';w='回撥官方服務台查無此工單，電話階段就被拆穿。';blk=0}
- else if(!a){v='攻擊失敗';w='客服沒有權限授權外部應用程式，只能送出申請等管理員審核，攻擊在第 ③ 站中斷。';blk=2}
- else{v='資料外洩';w=r?'RBAC 只限制「看什麼」，外部工具照樣繼承客服可讀的所有客戶資料。':'沒有 RBAC 更糟：外部工具能讀到的範圍更大。';blk=-1}
- const n=['假冒 IT 來電','客服帳號','CRM 授權','擷取工具'];
+ if(c){v='示意：來電階段受阻';w='本模擬假設獨立驗證查無工單，因而識破冒名；不代表 Qantas 原本沒有驗證制度。';blk=0}
+ else if(!a){v='示意：未核准連接受阻';w='若限制涵蓋 CRM 實際連接機制，且無其他已核准或替代管道，便可在第③階段阻止這條示意路徑。';blk=2}
+ else{v='示意：仍有外洩風險';w=r?'本模擬保留客服既有資料範圍，但仍允許外部連接；須另治理程式授權。RBAC 亦可管理其他操作，依平台模型而定。':'本模擬假設未限制業務資料範圍，可能擴大影響。實際範圍須依角色、程式權限與資料政策確認。';blk=-1}
+ const n=['假冒 IT 來電','客服操作','CRM 連接','資料擷取'];
  $('path').innerHTML=n.map((x,i)=>`<span class="node ${blk<0&&i>1?'k':''}" style="${blk>=0&&i>blk?'opacity:.3':''}">${x}</span>${i<3?`<span class="arr ${i===blk?'x':''}">${i===blk?'✕':'→'}</span>`:''}`).join('');
  $('verdict').textContent=v;$('verdict').style.color=blk<0?'var(--red)':'var(--green)';$('why').textContent=w};
 ['swR','swA','swC'].forEach(k=>$(k).onclick=()=>{$(k).setAttribute('aria-pressed',!on($(k)));draw2()});draw2();
 
 // ===== sentinel =====
 const sig=[...document.querySelectorAll('.sig')];
-const sim=()=>{const [a,b,c]=sig.map(on);let s,t,col,acts=[];
- if(a&&b&&c){s='高・自動回應';col='#B03A2E';t='A＋B＋C 全部成立：產生高嚴重性 Incident，並自動執行 Playbook。';acts=['撤銷該應用程式授權','終止工作階段並暫停帳號','通知 SOC 與第三方供應商主管','保全日誌供調查']}
- else if(b&&c){s='高';col='#B03A2E';t='B＋C 成立：產生高嚴重性 Incident，交由 SOC 分析師確認。';acts=['確認後一鍵撤銷授權','比對是否還有其他入侵跡象']}
- else if(b){s='中';col='#C9A227';t='只有新授權：記錄並請管理員審核該應用程式。';acts=['檢查發行者與權限範圍']}
- else if(a){s='低';col='#3F6B5E';t='只有異常登入：交由 Entra ID 風險登入策略處理。';acts=['要求 MFA 或封鎖登入']}
- else if(c){s='低';col='#3F6B5E';t='只有大量讀取：可能是旺季正常業務，列入觀察。';acts=['與該帳號歷史行為比對']}
- else{s='無警示';col='#7A6F66';t='沒有可疑訊號。'}
+const sim=()=>{const [a,b]=sig.map(on);if(!b)sig[2].setAttribute('aria-pressed','false');sig[2].disabled=!b;const c=b&&on(sig[2]);let s,t,col,acts=[];
+ if(a&&b&&c){s='高・優先處理';col='#B03A2E';t='A＋B＋C 成立：高嚴重性事件，依預先核准政策評估 Playbook。';acts=['先保全證據並通知 SOC','確認 CRM API 與管理權限後撤銷可疑連接','限制帳號、撤銷相關工作階段','驗證資料讀取停止；不支援時轉人工']}
+ else if(b&&c){s='高';col='#B03A2E';t='B＋C 成立：即使沒有異常登入，也建立高嚴重性事件。';acts=['保全授權與讀取紀錄','交由 SOC 確認並依政策處置']}
+ else if(b){s='中・授權風險';col='#927113';t='B 成立：產生授權風險警示，不等待異常登入。';acts=['確認業務需求、發行者與權限範圍']}
+ else if(a){s='登入風險';col='#3F6B5E';t='僅有 A：交由獨立登入風險規則處理。';acts=['依風險與政策要求額外驗證或限制存取']}
+ else{s='本規則不觸發';col='#7A6F66';t='沒有 B，不成立本授權關聯規則；大量讀取可另由獨立規則監控。'}
  $('sev').textContent=s;$('sev').style.background=col;$('sevTxt').textContent=t;$('acts').innerHTML=acts.map(x=>`<li>${x}</li>`).join('')};
 sig.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',!on(b));sim()});sim();
 
